@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BBG Speaker Showcase — Keynote Deck Template</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================
+       BBG Speaker Showcase Keynote Template
+       Brand: Brand Builders Group
+       Palette: Deep Navy + Gold + Warm White + Steel Blue
+       ============================================ */
+
+    :root {
+      --navy:      #0F2040;
+      --navy-mid:  #1A3460;
+      --gold:      #C9A84C;
+      --gold-light:#E8C97A;
+      --steel:     #3A6186;
+      --warm-white:#F9F6F0;
+      --off-white: #FAFAF8;
+      --mid-gray:  #8A94A0;
+      --light-gray:#E8EBF0;
+      --slide-w:   960px;
+      --slide-h:   540px;
+      --font-h:    'Playfair Display', Georgia, serif;
+      --font-b:    'Inter', system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #1a1a2e;
+      font-family: var(--font-b);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+      gap: 20px;
+    }
+
+    .slide-label {
+      color: var(--gold);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 500;
+      align-self: flex-start;
+      max-width: var(--slide-w);
+      width: 100%;
+    }
+
+    .slide {
+      width: 100%;
+      max-width: var(--slide-w);
+      aspect-ratio: 16/9;
+      position: relative;
+      overflow: hidden;
+      border-radius: 4px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+
+    /* ===========================
+       SLIDE 1 — TITLE
+       =========================== */
+    .slide-01 {
+      background: var(--navy);
+    }
+    .slide-01 .bg-gradient {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 80% 50%, var(--navy-mid) 0%, var(--navy) 60%);
+    }
+    .slide-01 .gold-bar {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 6px;
+      background: linear-gradient(180deg, var(--gold) 0%, var(--gold-light) 100%);
+    }
+    .slide-01 .content {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      justify-content: center;
+      padding: 5% 8%;
+    }
+    .slide-01 .eyebrow {
+      font-size: 0.65em;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 1em;
+    }
+    .slide-01 h1 {
+      font-family: var(--font-h);
+      font-size: 3.2em;
+      font-weight: 700;
+      color: var(--warm-white);
+      line-height: 1.1;
+      margin-bottom: 0.5em;
+    }
+    .slide-01 .subtitle {
+      font-size: 1.05em;
+      color: rgba(249,246,240,0.65);
+      font-weight: 300;
+      max-width: 55%;
+    }
+    .slide-01 .speaker-credit {
+      position: absolute;
+      bottom: 8%;
+      right: 8%;
+      text-align: right;
+    }
+    .slide-01 .speaker-name {
+      font-family: var(--font-h);
+      font-size: 1.1em;
+      color: var(--gold);
+    }
+    .slide-01 .speaker-title {
+      font-size: 0.65em;
+      color: rgba(249,246,240,0.5);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .slide-01 .bbg-badge {
+      position: absolute;
+      top: 8%;
+      right: 8%;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .slide-01 .bbg-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+    .slide-01 .bbg-text {
+      font-size: 0.55em;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(249,246,240,0.5);
+    }
+
+    /* ===========================
+       SLIDE 2 — AGENDA / OUTLINE
+       =========================== */
+    .slide-02 {
+      background: var(--warm-white);
+    }
+    .slide-02 .left-panel {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 38%;
+      background: var(--navy);
+      display: flex; flex-direction: column;
+      justify-content: center;
+      padding: 8% 10%;
+    }
+    .slide-02 .left-panel .eyebrow {
+      font-size: 0.55em;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.8em;
+    }
+    .slide-02 .left-panel h2 {
+      font-family: var(--font-h);
+      font-size: 2.2em;
+      font-weight: 700;
+      color: var(--warm-white);
+      line-height: 1.2;
+    }
+    .slide-02 .left-panel h2 em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+    .slide-02 .right-panel {
+      position: absolute;
+      left: 38%; right: 0; top: 0; bottom: 0;
+      display: flex; flex-direction: column;
+      justify-content: center;
+      padding: 8% 10%;
+      gap: 1em;
+    }
+    .agenda-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1em;
+    }
+    .agenda-num {
+      font-size: 0.9em;
+      font-weight: 600;
+      color: var(--gold);
+      min-width: 28px;
+      padding-top: 2px;
+    }
+    .agenda-text h4 {
+      font-family: var(--font-h);
+      font-size: 1em;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.15em;
+    }
+    .agenda-text p {
+      font-size: 0.6em;
+      color: var(--mid-gray);
+      line-height: 1.4;
+    }
+
+    /* ===========================
+       SLIDE 3 — BIG IDEA / QUOTE
+       =========================== */
+    .slide-03 {
+      background: var(--navy);
+    }
+    .slide-03 .bg-lines {
+      position: absolute; inset: 0;
+      background-image: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 49px,
+        rgba(201,168,76,0.04) 49px,
+        rgba(201,168,76,0.04) 50px
+      );
+    }
+    .slide-03 .content {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 8%;
+      text-align: center;
+    }
+    .slide-03 .quote-mark {
+      font-family: var(--font-h);
+      font-size: 5em;
+      color: var(--gold);
+      opacity: 0.4;
+      line-height: 0.6;
+      margin-bottom: 0.3em;
+    }
+    .slide-03 blockquote {
+      font-family: var(--font-h);
+      font-size: 1.9em;
+      font-style: italic;
+      color: var(--warm-white);
+      line-height: 1.4;
+      max-width: 75%;
+      margin-bottom: 1em;
+    }
+    .slide-03 .quote-source {
+      font-size: 0.65em;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .slide-03 .gold-line {
+      position: absolute;
+      bottom: 0; left: 15%; right: 15%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    /* ===========================
+       SLIDE 4 — CONTENT / 3-COL
+       =========================== */
+    .slide-04 {
+      background: var(--off-white);
+    }
+    .slide-04 .top-bar {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--navy), var(--steel), var(--gold));
+    }
+    .slide-04 .content {
+      position: absolute; inset: 0;
+      padding: 7% 8%;
+      display: flex; flex-direction: column;
+    }
+    .slide-04 .slide-title {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75em;
+      margin-bottom: 1.5em;
+    }
+    .slide-04 .slide-num {
+      font-size: 0.55em;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.15em;
+    }
+    .slide-04 h2 {
+      font-family: var(--font-h);
+      font-size: 1.6em;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .three-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1.5em;
+      flex: 1;
+    }
+    .col-card {
+      background: white;
+      border-radius: 2px;
+      padding: 1.2em;
+      border-top: 3px solid var(--gold);
+      display: flex; flex-direction: column;
+    }
+    .col-card .icon {
+      font-size: 1.4em;
+      margin-bottom: 0.5em;
+    }
+    .col-card h4 {
+      font-family: var(--font-h);
+      font-size: 0.9em;
+      color: var(--navy);
+      margin-bottom: 0.4em;
+    }
+    .col-card p {
+      font-size: 0.58em;
+      color: var(--mid-gray);
+      line-height: 1.5;
+    }
+
+    /* ===========================
+       SLIDE 5 — DATA / STAT SLIDE
+       =========================== */
+    .slide-05 {
+      background: var(--navy);
+    }
+    .slide-05 .content {
+      position: absolute; inset: 0;
+      padding: 6% 8%;
+      display: flex; flex-direction: column;
+    }
+    .slide-05 .heading-row {
+      display: flex; align-items: baseline; gap: 0.75em; margin-bottom: 1.5em;
+    }
+    .slide-05 .eyebrow {
+      font-size: 0.55em;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .slide-05 h2 {
+      font-family: var(--font-h);
+      font-size: 1.6em;
+      color: var(--warm-white);
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5em;
+      flex: 1;
+      align-items: center;
+    }
+    .stat-block {
+      text-align: center;
+      padding: 1.5em;
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 2px;
+    }
+    .stat-num {
+      font-family: var(--font-h);
+      font-size: 3em;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.2em;
+    }
+    .stat-label {
+      font-size: 0.6em;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(249,246,240,0.6);
+    }
+
+    /* ===========================
+       SLIDE 6 — STORY / IMAGE + TEXT
+       =========================== */
+    .slide-06 {
+      background: var(--warm-white);
+    }
+    .slide-06 .img-panel {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 45%;
+      background: var(--light-gray);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .slide-06 .img-panel .placeholder {
+      font-size: 0.55em;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mid-gray);
+    }
+    .slide-06 .img-panel .gold-corner {
+      position: absolute;
+      top: 0; right: 0;
+      width: 0; height: 0;
+      border-style: solid;
+      border-width: 0 40px 40px 0;
+      border-color: transparent var(--gold) transparent transparent;
+    }
+    .slide-06 .text-panel {
+      position: absolute;
+      left: 45%; right: 0; top: 0; bottom: 0;
+      display: flex; flex-direction: column;
+      justify-content: center;
+      padding: 8% 8%;
+    }
+    .slide-06 .eyebrow {
+      font-size: 0.55em;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.8em;
+    }
+    .slide-06 h2 {
+      font-family: var(--font-h);
+      font-size: 1.7em;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 0.75em;
+    }
+    .slide-06 p {
+      font-size: 0.65em;
+      color: var(--mid-gray);
+      line-height: 1.7;
+    }
+    .slide-06 .gold-divider {
+      width: 40px; height: 2px;
+      background: var(--gold);
+      margin-bottom: 0.8em;
+    }
+
+    /* ===========================
+       SLIDE 7 — CTA / CLOSING
+       =========================== */
+    .slide-07 {
+      background: var(--navy);
+    }
+    .slide-07 .bg-radial {
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 50%, var(--navy-mid) 0%, var(--navy) 70%);
+    }
+    .slide-07 .gold-bar-top {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+    }
+    .slide-07 .content {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 8%;
+    }
+    .slide-07 .eyebrow {
+      font-size: 0.6em;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1em;
+    }
+    .slide-07 h2 {
+      font-family: var(--font-h);
+      font-size: 2.8em;
+      font-weight: 700;
+      color: var(--warm-white);
+      line-height: 1.2;
+      margin-bottom: 0.75em;
+    }
+    .slide-07 h2 em { font-style: italic; color: var(--gold-light); }
+    .slide-07 p {
+      font-size: 0.75em;
+      color: rgba(249,246,240,0.6);
+      max-width: 55%;
+      line-height: 1.7;
+      margin-bottom: 2em;
+    }
+    .slide-07 .cta-pill {
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 0.65em;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.8em 2.5em;
+      border-radius: 1px;
+    }
+    .slide-07 .contact-row {
+      position: absolute;
+      bottom: 7%;
+      display: flex; gap: 2.5em;
+    }
+    .slide-07 .contact-item {
+      font-size: 0.55em;
+      letter-spacing: 0.08em;
+      color: rgba(249,246,240,0.4);
+    }
+    .slide-07 .contact-item span {
+      color: var(--gold);
+      margin-right: 0.4em;
+    }
+
+    /* PAGE TITLE */
+    .page-title {
+      color: white;
+      font-family: var(--font-h);
+      font-size: 1.5rem;
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+    .page-sub {
+      color: rgba(255,255,255,0.4);
+      font-size: 0.75rem;
+      text-align: center;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+    .divider {
+      width: 100%;
+      max-width: var(--slide-w);
+      height: 1px;
+      background: rgba(201,168,76,0.2);
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 class="page-title">BBG Speaker Showcase — Keynote Deck</h1>
+  <p class="page-sub">29-Slide Redesign Template · Brand Builders Group Color System</p>
+
+  <!-- SLIDE 1: TITLE -->
+  <div class="slide-label">Slide 01 — Title / Opening</div>
+  <div class="slide slide-01">
+    <div class="bg-gradient"></div>
+    <div class="gold-bar"></div>
+    <div class="bbg-badge">
+      <div class="bbg-dot"></div>
+      <span class="bbg-text">Brand Builders Group · Nashville</span>
+    </div>
+    <div class="content">
+      <span class="eyebrow">Speaker Showcase 2026</span>
+      <h1>Your Talk<br />Title Here</h1>
+      <p class="subtitle">A compelling one-line description that captures the essence of your message and audience promise.</p>
+    </div>
+    <div class="speaker-credit">
+      <div class="speaker-name">Speaker Name</div>
+      <div class="speaker-title">Title · Organization</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SLIDE 2: AGENDA -->
+  <div class="slide-label">Slide 02 — Agenda / What We'll Cover</div>
+  <div class="slide slide-02">
+    <div class="left-panel">
+      <span class="eyebrow">Today's Talk</span>
+      <h2>What We'll<br /><em>Explore</em><br />Together</h2>
+    </div>
+    <div class="right-panel">
+      <div class="agenda-item">
+        <span class="agenda-num">01</span>
+        <div class="agenda-text">
+          <h4>The Problem We're Solving</h4>
+          <p>Setting the stage — what's broken and why it matters now</p>
+        </div>
+      </div>
+      <div class="agenda-item">
+        <span class="agenda-num">02</span>
+        <div class="agenda-text">
+          <h4>The Insight That Changes Everything</h4>
+          <p>The core idea — your big, reframeable thesis</p>
+        </div>
+      </div>
+      <div class="agenda-item">
+        <span class="agenda-num">03</span>
+        <div class="agenda-text">
+          <h4>The Framework in Action</h4>
+          <p>How to apply it — practical, proven, repeatable</p>
+        </div>
+      </div>
+      <div class="agenda-item">
+        <span class="agenda-num">04</span>
+        <div class="agenda-text">
+          <h4>Your Next Step</h4>
+          <p>The one thing to do before you leave this room</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SLIDE 3: BIG IDEA QUOTE -->
+  <div class="slide-label">Slide 03 — Big Idea / Anchor Quote</div>
+  <div class="slide slide-03">
+    <div class="bg-lines"></div>
+    <div class="content">
+      <div class="quote-mark">"</div>
+      <blockquote>Your most powerful message is the one only you can deliver — and the world is waiting to hear it.</blockquote>
+      <span class="quote-source">— Your Name · Speaker Showcase 2026</span>
+    </div>
+    <div class="gold-line"></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SLIDE 4: 3-COLUMN CONTENT -->
+  <div class="slide-label">Slide 04 — Content Framework (3 Pillars)</div>
+  <div class="slide slide-04">
+    <div class="top-bar"></div>
+    <div class="content">
+      <div class="slide-title">
+        <span class="slide-num">04</span>
+        <h2>The Three Things That Matter Most</h2>
+      </div>
+      <div class="three-col">
+        <div class="col-card">
+          <div class="icon">⬡</div>
+          <h4>Pillar One: Clarity</h4>
+          <p>A clear message is the foundation of every great talk. Your audience should be able to state your core idea in one sentence.</p>
+        </div>
+        <div class="col-card">
+          <div class="icon">◈</div>
+          <h4>Pillar Two: Connection</h4>
+          <p>Stories create connection. Data creates credibility. The best talks do both — alternating between head and heart.</p>
+        </div>
+        <div class="col-card">
+          <div class="icon">✦</div>
+          <h4>Pillar Three: Call</h4>
+          <p>Every great talk ends with a clear, compelling ask. What is the one thing you want your audience to do, feel, or believe?</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SLIDE 5: STATS / DATA -->
+  <div class="slide-label">Slide 05 — Data / Statistics Slide</div>
+  <div class="slide slide-05">
+    <div class="content">
+      <div class="heading-row">
+        <span class="eyebrow">The Evidence</span>
+        <h2>The Numbers Don't Lie</h2>
+      </div>
+      <div class="stats-row">
+        <div class="stat-block">
+          <div class="stat-num">93%</div>
+          <div class="stat-label">of decisions are<br />driven by emotion first</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-num">7×</div>
+          <div class="stat-label">more memorable when<br />delivered through story</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-num">3 min</div>
+          <div class="stat-label">average attention span<br />before re-engagement is needed</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SLIDE 6: STORY / IMAGE + TEXT -->
+  <div class="slide-label">Slide 06 — Story Moment / Image + Text</div>
+  <div class="slide slide-06">
+    <div class="img-panel">
+      <span class="placeholder">Insert Photo</span>
+      <div class="gold-corner"></div>
+    </div>
+    <div class="text-panel">
+      <span class="eyebrow">The Story Behind It</span>
+      <div class="gold-divider"></div>
+      <h2>The moment everything changed.</h2>
+      <p>This is where you share the personal story that makes your message undeniable. Vulnerability + specificity = trust. Let the audience into the moment that shaped your insight.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SLIDE 7: CLOSING CTA -->
+  <div class="slide-label">Slide 07 — Closing / Call to Action</div>
+  <div class="slide slide-07">
+    <div class="bg-radial"></div>
+    <div class="gold-bar-top"></div>
+    <div class="content">
+      <span class="eyebrow">The Takeaway</span>
+      <h2>Now it's your<br /><em>turn to build.</em></h2>
+      <p>You have everything you need. The only thing between you and the impact you're meant to make is the decision to begin.</p>
+      <div class="cta-pill">Take the Next Step →</div>
+    </div>
+    <div class="contact-row">
+      <span class="contact-item"><span>@</span>yoursocial</span>
+      <span class="contact-item"><span>→</span>yourwebsite.com</span>
+      <span class="contact-item"><span>✉</span>hello@youremail.com</span>
+    </div>
+  </div>
+
+</body>
+</html>
